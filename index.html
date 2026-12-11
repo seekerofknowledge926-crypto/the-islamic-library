@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#123b30">
+
+<title>The Islamic Library</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Georgia, serif;
+  background: #f5f3e9;
+  color: #203b30;
+  line-height: 1.7;
+}
+
+header {
+  background: #123b30;
+  color: #fff;
+  padding: 28px 20px;
+  text-align: center;
+}
+
+header h1 {
+  font-size: 30px;
+  letter-spacing: 1px;
+}
+
+header p {
+  color: #d6c9a3;
+  margin-top: 8px;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  padding: 15px;
+  background: #1c493b;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.hero {
+  padding: 45px 20px;
+  text-align: center;
+  background: linear-gradient(140deg,#123b30,#315d47);
+  color: white;
+}
+
+.hero h2 {
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+.hero p {
+  color: #e5dfc8;
+}
+
+section {
+  padding: 30px 20px;
+  max-width: 850px;
+  margin: auto;
+}
+
+h2.section-title {
+  color: #17634c;
+  margin-bottom: 18px;
+  font-size: 25px;
+}
+
+.card {
+  background: #fff;
+  padding: 23px;
+  margin-bottom: 18px;
+  border-radius: 12px;
+  border: 1px solid #e6e0ce;
+  box-shadow: 0 4px 14px #00000009;
+}
+
+.card h3 {
+  color: #17634c;
+  margin-bottom: 12px;
+}
+
+.arabic {
+  font-size: 27px;
+  text-align: right;
+  line-height: 2;
+  margin: 18px 0;
+  color: #173e30;
+}
+
+.reference {
+  color: #a08343;
+  font-size: 13px;
+  margin-top: 12px;
+}
+
+button {
+  background: #17634c;
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 7px;
+  cursor: pointer;
+  margin-top: 12px;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 13px;
+  margin: 10px 0;
+  border: 1px solid #d7d1bd;
+  border-radius: 7px;
+  font-family: inherit;
+}
+
+.book {
+  border-left: 4px solid #b49a59;
+}
+
+.book a {
+  color: #17634c;
+  font-weight: bold;
+}
+
+footer {
+  text-align: center;
+  background: #123b30;
+  color: #e8dfc5;
+  padding: 28px 15px;
+  margin-top: 30px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>THE ISLAMIC LIBRARY</h1>
+<p>A Journey of Knowledge, Faith & Understanding</p>
+</header>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#quran">Quran</a>
+<a href="#hadith">Hadith</a>
+<a href="#books">Bookshelf</a>
+<a href="#notes">My Notes</a>
+</nav>
+
+<div class="hero" id="home">
+<h2>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</h2>
+<p>Welcome to your digital Islamic knowledge library.</p>
+<p>Read. Reflect. Understand. Share.</p>
+</div>
+
+<section id="quran">
+<h2 class="section-title">📖 Daily Quran Reminder</h2>
+
+<div class="card">
+<h3>Verse of the Day</h3>
+<div class="arabic" id="quranArabic"></div>
+<p id="quranMeaning"></p>
+<p class="reference" id="quranReference"></p>
+</div>
+</section>
+
+<section id="hadith">
+<h2 class="section-title">🌙 Daily Hadith</h2>
+
+<div class="card">
+<h3>Hadith of the Day</h3>
+<p id="hadithText"></p>
+<p class="reference" id="hadithReference"></p>
+</div>
+</section>
+
+<section id="books">
+<h2 class="section-title">📚 The Bookshelf</h2>
+<p>Explore beneficial books and personal study collections.</p>
+
+<div class="card book">
+<h3>📗 Aqeedah & Tawheed</h3>
+<p>Books about Islamic creed and the oneness of Allah.</p>
+</div>
+
+<div class="card book">
+<h3>📘 Quran & Tafseer</h3>
+<p>Quranic studies and explanations.</p>
+</div>
+
+<div class="card book">
+<h3>📙 Hadith Collection</h3>
+<p>Hadith studies and beneficial narrations.</p>
+</div>
+
+<div class="card book">
+<h3>📕 Islamic Studies</h3>
+<p>Research, learning and Islamic knowledge.</p>
+</div>
+
+<div class="card book">
+<h3>📝 Personal Study Notes</h3>
+<p>Your reading notes and written works.</p>
+</div>
+
+<div class="card">
+<h3>☁️ Access the Complete Library</h3>
+<p>Explore the books and documents stored in Google Drive.</p>
+<a id="driveLink" href="#" target="_blank">
+<button>Open Google Drive Library</button>
+</a>
+</div>
+</section>
+
+<section id="notes">
+<h2 class="section-title">✍️ My Study Notes</h2>
+
+<div class="card">
+<p>Write and save your personal study notes on this device.</p>
+
+<input id="noteTitle" placeholder="Book or topic title">
+
+<textarea id="noteContent" rows="5"
+placeholder="Write your notes here..."></textarea>
+
+<button onclick="saveNote()">Save Note</button>
+
+<div id="savedNotes"></div>
+</div>
+</section>
+
+<section>
+<h2 class="section-title">🔔 Daily Reminders</h2>
+<div class="card">
+<p>Enable browser notifications for reminders while your website is open or supported in the background.</p>
+<button onclick="enableReminders()">Enable Notifications</button>
+<p id="notificationStatus"></p>
+</div>
+</section>
+
+<footer>
+<p>Seeking beneficial knowledge is a beautiful journey.</p>
+<p>May Allah grant us beneficial knowledge. Ameen.</p>
+<p>© The Islamic Library</p>
+</footer>
+
+<script>
+
+// DAILY QURAN VERSES
+
+const verses = [
+{
+arabic:"أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ",
+meaning:"Surely in the remembrance of Allah do hearts find comfort.",
+reference:"Surah Ar-Ra'd 13:28"
+},
+{
+arabic:"فَإِنَّ مَعَ الْعُسْرِ يُسْرًا",
+meaning:"For indeed, with hardship comes ease.",
+reference:"Surah Ash-Sharh 94:5"
+},
+{
+arabic:"وَقُل رَّبِّ زِدْنِي عِلْمًا",
+meaning:"And say: My Lord, increase me in knowledge.",
+reference:"Surah Taha 20:114"
+},
+{
+arabic:"إِنَّ اللَّهَ مَعَ الصَّابِرِينَ",
+meaning:"Indeed, Allah is with those who are patient.",
+reference:"Surah Al-Baqarah 2:153"
+}
+];
+
+// DAILY HADITH
+
+const hadiths = [
+{
+text:"Actions are judged by intentions, and every person will have only what they intended.",
+reference:"Sahih al-Bukhari 1"
+},
+{
+text:"The best among you are those who learn the Quran and teach it.",
+reference:"Sahih al-Bukhari 5027"
+},
+{
+text:"A good word is charity.",
+reference:"Sahih al-Bukhari 2989"
+},
+{
+text:"Make things easy and do not make them difficult.",
+reference:"Sahih al-Bukhari 69"
+}
+];
+
+// CHANGE CONTENT DAILY
+
+const today = new Date();
+const start = new Date(today.getFullYear(),0,0);
+const day = Math.floor((today-start)/86400000);
+
+const verse = verses[day % verses.length];
+const hadith = hadiths[day % hadiths.length];
+
+document.getElementById("quranArabic").textContent = verse.arabic;
+document.getElementById("quranMeaning").textContent = verse.meaning;
+document.getElementById("quranReference").textContent = verse.reference;
+
+document.getElementById("hadithText").textContent = hadith.text;
+document.getElementById("hadithReference").textContent = hadith.reference;
+
+// STUDY NOTES
+
+function saveNote() {
+  const title = document.getElementById("noteTitle").value;
+  const content = document.getElementById("noteContent").value;
+
+  if(!title || !content) {
+    alert("Please enter a title and your notes.");
+    return;
+  }
+
+  let notes = JSON.parse(localStorage.getItem("islamicNotes") || "[]");
+
+  notes.push({title,content});
+
+  localStorage.setItem("islamicNotes",JSON.stringify(notes));
+
+  document.getElementById("noteTitle").value = "";
+  document.getElementById("noteContent").value = "";
+
+  showNotes();
+}
+
+function showNotes() {
+  let notes = JSON.parse(localStorage.getItem("islamicNotes") || "[]");
+
+  document.getElementById("savedNotes").innerHTML = "";
+
+  notes.forEach(note => {
+    const div = document.createElement("div");
+    div.className = "card";
+    const heading = document.createElement("h3");
+    heading.textContent = note.title;
+    const paragraph = document.createElement("p");
+    paragraph.textContent = note.content;
+    div.append(heading,paragraph);
+    document.getElementById("savedNotes").appendChild(div);
+  });
+}
+
+showNotes();
+
+// NOTIFICATIONS
+
+function enableReminders() {
+  if(!("Notification" in window)) {
+    document.getElementById("notificationStatus").textContent =
+    "Notifications are not supported in this browser.";
+    return;
+  }
+
+  Notification.requestPermission().then(permission => {
+    document.getElementById("notificationStatus").textContent =
+    permission === "granted"
+    ? "Notifications enabled where supported."
+    : "Notification permission was not granted.";
+  });
+}
+
+// GOOGLE DRIVE LINK
+// Replace this with your shared Google Drive folder link.
+
+const DRIVE_FOLDER_URL = "PASTE_YOUR_GOOGLE_DRIVE_FOLDER_LINK_HERE";
+
+document.getElementById("driveLink").href = DRIVE_FOLDER_URL;
+
+</script>
+
+</body>
+  </html>
